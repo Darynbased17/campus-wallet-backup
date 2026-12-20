@@ -1,0 +1,15 @@
+=== commit: 10d8a0a Fix: idempotent transfer replay returns 200 instead of 201  time: 20 дек 2026 г. 18:58:36
+=== health
+{"status":"ok","run_id":"CWFB-DARYN-RUN01"}
+=== transfer Daryn -> Bob 1.00
+{"transfer_id":"2540d897-e55a-4eaa-a24a-4fe638a011b3","run_id":"CWFB-DARYN-RUN01","idempotency_key":"smoke-CWFB-DARYN-RUN01-1797775118","from_account":"35de3106-b299-481c-951a-5dcac940ccee","to_account":"0e591ba1-0801-48f9-b38f-10a34ae4559a","amount":"1.00","status":"RECEIPT_PENDING","receipt":{"file_id":"470da6e1-7ae3-4874-98cf-95010f7c2bae","run_id":"CWFB-DARYN-RUN01","owner_name":"wallet-service","original_name":"receipt-2540d897-e55a-4eaa-a24a-4fe638a011b3.json","file_kind":"RECEIPT","transfer_id":"2540d897-e55a-4eaa-a24a-4fe638a011b3","sha256":null,"size_bytes":null,"status":"PENDING"}}
+=== transfer + receipt after 10 s
+{"transfer_id":"2540d897-e55a-4eaa-a24a-4fe638a011b3","run_id":"CWFB-DARYN-RUN01","idempotency_key":"smoke-CWFB-DARYN-RUN01-1797775118","from_account":"35de3106-b299-481c-951a-5dcac940ccee","to_account":"0e591ba1-0801-48f9-b38f-10a34ae4559a","amount":"1.00","status":"RECEIPT_READY","receipt":{"file_id":"470da6e1-7ae3-4874-98cf-95010f7c2bae","run_id":"CWFB-DARYN-RUN01","owner_name":"wallet-service","original_name":"receipt-2540d897-e55a-4eaa-a24a-4fe638a011b3.json","file_kind":"RECEIPT","transfer_id":"2540d897-e55a-4eaa-a24a-4fe638a011b3","sha256":"ca1afcdc1b9e6ebb4299e5c80f9812bf7513ca43e9ded3c77cf6988d12714c02","size_bytes":492,"status":"BACKED_UP"}}
+=== upload file
+{"file_id":"ed23e1ac-d2de-4c90-836e-13d3a94209be","sha256":"cb28072f7168974e712d545300c5104e7acd6455c821f705e7d41bd44d857568","status":"UPLOADED","run_id":"CWFB-DARYN-RUN01"}
+=== restore
+{"file_id":"ed23e1ac-d2de-4c90-836e-13d3a94209be","status":"RESTORED","restored_key":"restored/CWFB-DARYN-RUN01/ed23e1ac-d2de-4c90-836e-13d3a94209be/smoke.txt","sha256":"cb28072f7168974e712d545300c5104e7acd6455c821f705e7d41bd44d857568"}
+=== hashes
+cb28072f7168974e712d545300c5104e7acd6455c821f705e7d41bd44d857568 *smoke.txt
+cb28072f7168974e712d545300c5104e7acd6455c821f705e7d41bd44d857568 *smoke-restored.txt
+SMOKE RESTORE PASSED

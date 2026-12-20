@@ -1,0 +1,45 @@
+api-1              | INFO:     127.0.0.1:48560 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:50432 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:50438 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:50450 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:50458 - "POST /transfers HTTP/1.1" 201 Created
+api-1              | INFO:     127.0.0.1:42966 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:56068 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:56076 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:56084 - "GET /accounts HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:56096 - "POST /transfers HTTP/1.1" 201 Created
+api-1              | INFO:     127.0.0.1:33074 - "GET /health HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:38532 - "GET /transfers/2540d897-e55a-4eaa-a24a-4fe638a011b3 HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:38536 - "POST /files?owner_name=daryn HTTP/1.1" 201 Created
+api-1              | INFO:     172.19.0.1:38552 - "POST /files/ed23e1ac-d2de-4c90-836e-13d3a94209be/restore HTTP/1.1" 200 OK
+api-1              | INFO:     172.19.0.1:38554 - "GET /files/ed23e1ac-d2de-4c90-836e-13d3a94209be/download/restored HTTP/1.1" 200 OK
+backup-worker-2-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-2-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | Multiple connection attempts failed. All failures were:
+backup-worker-2-1  | - host: 'yb1', port: '5433', hostaddr: '172.19.0.4': connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb2', port: '5433', hostaddr: '172.19.0.6': connection failed: connection to server at "172.19.0.6", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | - host: 'yb3', port: '5433', hostaddr: '172.19.0.2': connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-2-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-2-1  | 2026-12-20 13:54:12,157 INFO starting worker=worker-2 run=CWFB-DARYN-RUN01
+backup-worker-2-1  | 2026-12-20 13:58:20,054 INFO receipt generated transfer=862c4c23-808f-4c31-b869-0d70edb96336 sha256=3ada3c62978b4dfbc1312bb4f914ccefb339586492f37b5f3f7f844c9f3a6103
+backup-worker-2-1  | 2026-12-20 13:58:24,682 INFO backup verified file=814d6ae7-3ac5-48c0-b1c5-e8fcc177016b attempts=1
+backup-worker-2-1  | 2026-12-20 13:58:41,678 INFO receipt generated transfer=2540d897-e55a-4eaa-a24a-4fe638a011b3 sha256=ca1afcdc1b9e6ebb4299e5c80f9812bf7513ca43e9ded3c77cf6988d12714c02
+backup-worker-2-1  | 2026-12-20 13:58:54,488 INFO backup verified file=ed23e1ac-d2de-4c90-836e-13d3a94209be attempts=1
+backup-worker-1-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 125, in connect
+backup-worker-1-1  |     raise type(last_ex)("\n".join(lines)).with_traceback(None)
+backup-worker-1-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | Multiple connection attempts failed. All failures were:
+backup-worker-1-1  | - host: 'yb1', port: '5433', hostaddr: '172.19.0.4': connection failed: connection to server at "172.19.0.4", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb2', port: '5433', hostaddr: '172.19.0.6': connection failed: connection to server at "172.19.0.6", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | - host: 'yb3', port: '5433', hostaddr: '172.19.0.2': connection failed: connection to server at "172.19.0.2", port 5433 failed: Connection refused
+backup-worker-1-1  | 	Is the server running on that host and accepting TCP/IP connections?
+backup-worker-1-1  | 2026-12-20 13:54:12,149 INFO starting worker=worker-1 run=CWFB-DARYN-RUN01
+backup-worker-1-1  | 2026-12-20 13:58:20,312 INFO receipt generated transfer=862c4c23-808f-4c31-b869-0d70edb96336 sha256=3ada3c62978b4dfbc1312bb4f914ccefb339586492f37b5f3f7f844c9f3a6103
+backup-worker-1-1  | 2026-12-20 13:58:41,585 INFO receipt generated transfer=2540d897-e55a-4eaa-a24a-4fe638a011b3 sha256=ca1afcdc1b9e6ebb4299e5c80f9812bf7513ca43e9ded3c77cf6988d12714c02
+backup-worker-1-1  | 2026-12-20 13:58:43,302 INFO backup verified file=470da6e1-7ae3-4874-98cf-95010f7c2bae attempts=1
