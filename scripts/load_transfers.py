@@ -16,11 +16,15 @@ headers = {"X-Admin-Token": token}
 def one_request(_):
     key = str(uuid.uuid4())
     started = time.perf_counter()
-    response = httpx.post(f"{base}/transfers",
-        json={"from_account": sender, "to_account": receiver, "amount": "1.00"},
-        headers={**headers, "Idempotency-Key": key}, timeout=30)
+    try:
+        response = httpx.post(f"{base}/transfers",
+            json={"from_account": sender, "to_account": receiver, "amount": "1.00"},
+            headers={**headers, "Idempotency-Key": key}, timeout=30)
+        status = response.status_code
+    except httpx.HTTPError:
+        status = 0  # timeout or connection error counts as a failed request
     elapsed = (time.perf_counter() - started) * 1000
-    return response.status_code, elapsed
+    return status, elapsed
 
 started = time.perf_counter()
 with ThreadPoolExecutor(max_workers=workers) as pool:
