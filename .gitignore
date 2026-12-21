@@ -7,7 +7,6 @@ __pycache__/
 sample.txt
 backup-copy.txt
 restored-copy.txt
-certificate/
 demo*.txt
 empty.txt
 receipt-*.json
